@@ -32,7 +32,7 @@ def run_classification_pipeline(image_path, domain):
     return engine.predict(image_path, domain)
 
 
-def classify_image(request):
+def classify_view(request):
     if request.method == "POST":
         image = request.FILES.get("image")
         domain = request.POST.get("domain")
