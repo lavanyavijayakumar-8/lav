@@ -3,15 +3,17 @@ import os
 
 from django.conf import settings
 from django.contrib import messages
-from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from django.core.files.storage import default_storage
 
-from .taxonomy import DOMAINS
+from .models_ai.taxonomy import DOMAINS
 
 
 def index(request):
-    total_classes = sum(len(domain["classes"]) for domain in DOMAINS.values())
+    total_classes = sum(
+        len(domain["classes"]) for domain in DOMAINS.values()
+    )
+
     return render(
         request,
         "classifier/index.html",
@@ -23,8 +25,8 @@ def index(request):
 
 
 def run_classification_pipeline(image_path, domain):
-    # Import only when classification is requested.
-    from .inference_engine import ClassificationEngine
+    # Load the classification engine only when needed.
+    from .models_ai.inference_engine import ClassificationEngine
 
     engine = ClassificationEngine()
     return engine.predict(image_path, domain)
@@ -70,7 +72,10 @@ def classify_image(request):
 
 
 def cnn_explorer(request):
-    total_classes = sum(len(domain["classes"]) for domain in DOMAINS.values())
+    total_classes = sum(
+        len(domain["classes"]) for domain in DOMAINS.values()
+    )
+
     return render(
         request,
         "classifier/cnn_explorer.html",
@@ -82,7 +87,10 @@ def cnn_explorer(request):
 
 
 def about(request):
-    total_classes = sum(len(domain["classes"]) for domain in DOMAINS.values())
+    total_classes = sum(
+        len(domain["classes"]) for domain in DOMAINS.values()
+    )
+
     return render(
         request,
         "classifier/about.html",
