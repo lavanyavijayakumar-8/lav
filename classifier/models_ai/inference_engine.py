@@ -207,14 +207,15 @@ class ClassificationEngine:
                 p['confidence'] = round((p['confidence'] / sub_sum) * remaining, 2)
             top_confidence = top_pred['confidence']
 
-        # Generate Class Activation Map (Grad-CAM)
+                # Generate Class Activation Map (Grad-CAM)
         top_class_idx = CLASS_TO_INDEX[predicted_class]
-        overlay_cam_img, raw_heatmap_img = generate_gradcam_heatmap(
-            self.model, tensor, rgb_image, target_class_idx=top_class_idx
-        )
-        
+
+                # Skip Grad-CAM to reduce memory usage
+        top_class_idx = CLASS_TO_INDEX[predicted_class]
+        overlay_cam_img = rgb_image
+        raw_heatmap_img = rgb_image
         inference_time_ms = round((time.time() - start_time) * 1000, 1)
-        
+
         # Fetch rich taxonomy metadata
         details = CLASS_DETAILS.get(predicted_class, {})
         domain_info = DOMAINS.get(predicted_domain, {})
