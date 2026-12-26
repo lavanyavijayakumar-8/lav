@@ -1,0 +1,255 @@
+[2BB0:6940][2026-09-26T16:05:21]i001: Burn v3.14.1.8722, Windows v10.0 (Build 26200: Service Pack 0), path: C:\Users\lavanya\AppData\Local\Temp\{099D1FBD-9D79-456F-A39D-DDDDA8B3FD8E}\.cr\python-3.14.7-amd64 (3).exe
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'ActionLikeInstalling' to value 'Installing'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'ActionLikeInstallation' to value 'Setup'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'ShortVersion' to value '3.14'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'ShortVersionNoDot' to value '314'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'WinVer' to value '3.14'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'WinVerNoDot' to value '314'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'InstallAllUsers' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'InstallLauncherAllUsers' to value '-1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'TargetDir' to value ''
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'DefaultAllUsersTargetDir' to value '[ProgramFiles64Folder]Python[WinVerNoDot]'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'TargetPlatform' to value 'x64'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'DefaultJustForMeTargetDir' to value '[LocalAppDataFolder]Programs\Python\Python[WinVerNoDot]'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'OptionalFeaturesRegistryKey' to value 'Software\Python\PythonCore\[WinVer]\InstalledFeatures'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'TargetDirRegistryKey' to value 'Software\Python\PythonCore\[WinVer]\InstallPath'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'DefaultCustomTargetDir' to value ''
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'InstallAllUsersState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'InstallLauncherAllUsersState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'CustomInstallLauncherAllUsersState' to value '[InstallLauncherAllUsersState]'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'TargetDirState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'CustomBrowseButtonState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_core' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_exe' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_dev' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_lib' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_test' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_doc' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_tools' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_tcltk' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_pip' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_launcher' to value '-1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'Include_launcherState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_symbols' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_debug' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Include_freethreaded' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'Include_freethreadedState' to value 'enabled'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'LauncherOnly' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'BlockedLauncher' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'DetectedLauncher' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'DetectedOldLauncher' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'AssociateFiles' to value '-1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'Shortcuts' to value '1'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'PrependPath' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'AppendPath' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'CompileAll' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing numeric variable 'SimpleInstall' to value '0'
+[2BB0:6940][2026-09-26T16:05:21]i000: Initializing string variable 'SimpleInstallDescription' to value ''
+[2BB0:6940][2026-09-26T16:05:21]i009: Command Line: '"-burn.clean.room=C:\Users\lavanya\Downloads\python-3.14.7-amd64 (3).exe" -burn.filehandle.attached=648 -burn.filehandle.self=636'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'WixBundleOriginalSource' to value 'C:\Users\lavanya\Downloads\python-3.14.7-amd64 (3).exe'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'WixBundleOriginalSourceFolder' to value 'C:\Users\lavanya\Downloads\'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'WixBundleLog' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521.log'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'WixBundleName' to value 'Python 3.14.7 (64-bit)'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'WixBundleManufacturer' to value 'Python Software Foundation'
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting numeric variable 'CRTInstalled' to value 1
+[2BB0:4BF4][2026-09-26T16:05:21]i000: Did not find C:\Users\lavanya\Downloads\unattend.xml
+[2BB0:4BF4][2026-09-26T16:05:21]i000: Setting string variable 'ActionLikeInstalling' to value 'Installing'
+[2BB0:4BF4][2026-09-26T16:05:21]i000: Setting string variable 'ActionLikeInstallation' to value 'Setup'
+[2BB0:4BF4][2026-09-26T16:05:21]i000: Setting version variable 'WixBundleFileVersion' to value '3.14.7150.0'
+[2BB0:4BF4][2026-09-26T16:05:21]i000: Target OS is Windows 10 or later
+[2BB0:6940][2026-09-26T16:05:21]i100: Detect begin, 58 packages
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: core_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: exe_AllUsers, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: exe_AllUsers, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: exe_JustForMe, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: exe_JustForMe, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: exe_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: ucrt_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: ucrt_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: dev_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: dev_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: dev_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: dev_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: lib_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: freethreaded_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: test_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: doc_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: doc_AllUsers, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: doc_AllUsers, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: doc_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: doc_JustForMe, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: doc_JustForMe, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_AllUsers, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_AllUsers, feature: AssociateFiles, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_AllUsers, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_AllUsers_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_AllUsers_pdb, feature: Symbols, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_AllUsers_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_AllUsers_d, feature: DebugBinaries, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_JustForMe, state: Absent, cached: Complete
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_JustForMe, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_JustForMe, feature: AssociateFiles, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_JustForMe, feature: Shortcuts, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_JustForMe_pdb, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_JustForMe_pdb, feature: Symbols, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: tcltk_JustForMe_d, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: tcltk_JustForMe_d, feature: DebugBinaries, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: launcher_AllUsers, state: Absent, cached: Complete
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: launcher_AllUsers, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: launcher_AllUsers, feature: AssociateFiles, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: launcher_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: launcher_JustForMe, feature: DefaultFeature, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i104: Detected package: launcher_JustForMe, feature: AssociateFiles, state: Absent
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: pip_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: pip_JustForMe, state: Absent, cached: Complete
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: path_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: path_JustForMe, state: Absent, cached: Complete
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: appendpath_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: appendpath_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileall_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileallO_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileallOO_AllUsers, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileall_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileallO_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i101: Detected package: compileallOO_JustForMe, state: Absent, cached: None
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting numeric variable 'InstallLauncherAllUsers' to value 0
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting numeric variable 'Include_launcher' to value 1
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting numeric variable 'AssociateFiles' to value -1
+[2BB0:6940][2026-09-26T16:05:21]i000: Setting string variable 'TargetDir' to value 'C:\Users\lavanya\AppData\Local\Programs\Python\Python314'
+[2BB0:6940][2026-09-26T16:05:21]i199: Detect complete, result: 0x0
+[2BB0:4BF4][2026-09-26T16:05:21]i052: Condition 'not WixBundleElevated and (InstallAllUsers or (Include_launcher and InstallLauncherAllUsers and not BlockedLauncher))' evaluates to false.
+[2BB0:4BF4][2026-09-26T16:05:24]i000: Setting numeric variable 'InstallLauncherAllUsers' to value 1
+[2BB0:4BF4][2026-09-26T16:05:24]i052: Condition 'not WixBundleElevated and (InstallAllUsers or (Include_launcher and InstallLauncherAllUsers and not BlockedLauncher))' evaluates to true.
+[2BB0:4BF4][2026-09-26T16:05:26]i000: Setting numeric variable 'InstallLauncherAllUsers' to value 1
+[2BB0:4BF4][2026-09-26T16:05:26]i000: Setting numeric variable 'PrependPath' to value 1
+[2BB0:4BF4][2026-09-26T16:05:26]i000: Setting numeric variable 'CompileAll' to value 0
+[2BB0:4BF4][2026-09-26T16:05:26]i000: Setting string variable 'ActionLikeInstalling' to value 'Installing'
+[2BB0:4BF4][2026-09-26T16:05:26]i000: Setting string variable 'ActionLikeInstallation' to value 'Setup'
+[2BB0:6940][2026-09-26T16:05:26]i200: Plan begin, 58 packages, action: Install
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: core_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: core_AllUsers_pdb, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: core_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleRollbackLog_core_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_000_core_JustForMe_rollback.log'
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleLog_core_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_000_core_JustForMe.log'
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_core or Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i204: Plan 2 msi features for package: exe_AllUsers
+[2BB0:6940][2026-09-26T16:05:26]i203: Planned feature: DefaultFeature, state: Absent, default requested: Unknown, ba requested: Local, execute action: AddLocal, rollback action: Remove
+[2BB0:6940][2026-09-26T16:05:26]i203: Planned feature: Shortcuts, state: Absent, default requested: Unknown, ba requested: Local, execute action: AddLocal, rollback action: Remove
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: exe_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: exe_AllUsers_pdb, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: exe_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i204: Plan 2 msi features for package: exe_JustForMe
+[2BB0:6940][2026-09-26T16:05:26]i203: Planned feature: DefaultFeature, state: Absent, default requested: Unknown, ba requested: Local, execute action: AddLocal, rollback action: Remove
+[2BB0:6940][2026-09-26T16:05:26]i203: Planned feature: Shortcuts, state: Absent, default requested: Unknown, ba requested: Local, execute action: AddLocal, rollback action: Remove
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleRollbackLog_exe_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_001_exe_JustForMe_rollback.log'
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleLog_exe_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_001_exe_JustForMe.log'
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_exe or Include_launcher or Include_pip) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and not CRTInstalled and (Include_core or Include_exe or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and not CRTInstalled and (Include_core or Include_exe or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: ucrt_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and not CRTInstalled and (Include_core or Include_exe or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and not CRTInstalled and (Include_core or Include_exe or Include_pip) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_dev and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_dev and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: dev_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_dev and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_dev and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: dev_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_dev and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_dev and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleRollbackLog_dev_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_002_dev_JustForMe_rollback.log'
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleLog_dev_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_002_dev_JustForMe.log'
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_dev and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_dev and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: lib_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: lib_AllUsers_pdb, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_lib and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: lib_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleRollbackLog_lib_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_003_lib_JustForMe_rollback.log'
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleLog_lib_JustForMe' to value 'C:\Users\lavanya\AppData\Local\Temp\Python 3.14.7 (64-bit)_20260926160521_003_lib_JustForMe.log'
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_lib and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: freethreaded_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: freethreaded_AllUsers_pdb, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and (Include_freethreaded) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: freethreaded_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and (Include_freethreaded) and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: test_AllUsers, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and Include_symbols and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: test_AllUsers_pdb, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'InstallAllUsers and Include_test and Include_debug and not LauncherOnly' evaluates to false.
+[2BB0:6940][2026-09-26T16:05:26]w322: Skipping cross-scope dependency registration on package: test_AllUsers_d, bundle scope: PerUser, package scope: PerMachine
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_test and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i052: Condition 'not InstallAllUsers and Include_test and not LauncherOnly' evaluates to true.
+[2BB0:6940][2026-09-26T16:05:26]i000: Setting string variable 'WixBundleRollbackLog_test_JustForMe' to value 'C:\User
