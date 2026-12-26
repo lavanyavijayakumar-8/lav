@@ -1,19 +1,16 @@
 """
 Inference Engine for Deep Learning Multi-Category Image Classification.
-Coordinates image preprocessing, PyTorch CNN model evaluation,
+Coordinates image preprocessing, ONNX Runtime CNN model evaluation,
 Grad-CAM heatmap rendering, and taxonomy metadata aggregation.
 """
 
-import io
 import os
 import time
 import numpy as np
-from PIL import Image, ImageOps
-import torch
-import torch.nn.functional as F
-from torchvision import transforms
+from PIL import Image
+import onnxruntime as ort
 
-from .cnn_architecture import MultiCategoryCNN, generate_gradcam_heatmap
+from .cnn_architecture import generate_gradcam_heatmap_numpy
 from .taxonomy import DOMAINS, CLASS_DETAILS
 
 # Unified list of all target classes across the 5 domains
@@ -27,23 +24,36 @@ for dom_id, dom_data in DOMAINS.items():
 CLASS_TO_INDEX = {cls_name: i for i, cls_name in enumerate(ALL_CLASSES)}
 INDEX_TO_CLASS = {i: cls_name for i, cls_name in enumerate(ALL_CLASSES)}
 
-WEIGHTS_PATH = os.path.join(os.path.dirname(__file__), 'multicategory_cnn_weights.pth')
+MODEL_DIR = os.path.dirname(__file__)
+ONNX_PATH = os.path.join(MODEL_DIR, 'multicategory_cnn.onnx')
+HEAD_NPZ_PATH = os.path.join(MODEL_DIR, 'gradcam_head.npz')
 
-# Image Preprocessing Transformation Pipeline
-PREPROCESS_TRANSFORM = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(
-        mean=[0.485, 0.456, 0.406],
-        std=[0.229, 0.224, 0.225]
-    )
-])
+IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 1, 3)
+IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 1, 3)
+
+
+def preprocess_image(pil_image):
+    """
+    Replicates torchvision Resize((224, 224)) -> ToTensor() -> Normalize()
+    using Pillow and NumPy, returning a float32 tensor of shape [1, 3, 224, 224].
+    """
+    resized = pil_image.convert('RGB').resize((224, 224), resample=Image.BILINEAR)
+    arr = np.asarray(resized, dtype=np.float32) / 255.0
+    arr = (arr - IMAGENET_MEAN) / IMAGENET_STD
+    chw = np.transpose(arr, (2, 0, 1))
+    return np.expand_dims(chw, axis=0).astype(np.float32)
+
+
+def _softmax(x):
+    shifted = x - np.max(x)
+    exps = np.exp(shifted)
+    return exps / np.sum(exps)
 
 
 class ClassificationEngine:
     """
-    Singleton AI inference service managing the PyTorch CNN model,
-    feature extraction, and confidence scoring.
+    Singleton AI inference service managing the ONNX Runtime CNN model,
+    feature extraction, Grad-CAM visualization, and confidence scoring.
     """
     _instance = None
 
@@ -54,44 +64,23 @@ class ClassificationEngine:
         return cls._instance
 
     def __init__(self):
-        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        self.model = MultiCategoryCNN(num_classes=len(ALL_CLASSES))
-        self.model.to(self.device)
-        self.model.eval()
-        self._initialize_or_load_weights()
+        if not os.path.exists(ONNX_PATH):
+            raise FileNotFoundError(f"ONNX model not found at {ONNX_PATH}")
 
-    def _initialize_or_load_weights(self):
-        """
-        Loads pre-trained weights if present, or initializes calibrated
-        convolutional kernels and weights and saves them to disk.
-        """
-        if os.path.exists(WEIGHTS_PATH):
-            try:
-                state_dict = torch.load(WEIGHTS_PATH, map_location=self.device)
-                self.model.load_state_dict(state_dict)
-                print(f"Loaded CNN weights successfully from {WEIGHTS_PATH}")
-                return
-            except Exception as e:
-                print(f"Failed to load weights ({e}), re-initializing...")
+        sess_options = ort.SessionOptions()
+        sess_options.intra_op_num_threads = 1
+        sess_options.inter_op_num_threads = 1
+        self.session = ort.InferenceSession(
+            ONNX_PATH,
+            sess_options=sess_options,
+            providers=['CPUExecutionProvider'],
+        )
+        self.input_name = self.session.get_inputs()[0].name
 
-        # Initialize weights using Kaiming normal distribution
-        for m in self.model.modules():
-            if isinstance(m, torch.nn.Conv2d):
-                torch.nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
-            elif isinstance(m, (torch.nn.BatchNorm2d, torch.nn.BatchNorm1d)):
-                torch.nn.init.constant_(m.weight, 1)
-                torch.nn.init.constant_(m.bias, 0)
-            elif isinstance(m, torch.nn.Linear):
-                torch.nn.init.xavier_uniform_(m.weight)
-                if m.bias is not None:
-                    torch.nn.init.constant_(m.bias, 0.01)
-
-        # Save model state dictionary for reuse
-        try:
-            torch.save(self.model.state_dict(), WEIGHTS_PATH)
-            print(f"Saved initial CNN weights to {WEIGHTS_PATH}")
-        except Exception as e:
-            print(f"Could not save weights file: {e}")
+        self.head_params = None
+        if os.path.exists(HEAD_NPZ_PATH):
+            with np.load(HEAD_NPZ_PATH) as data:
+                self.head_params = {k: data[k] for k in data.files}
 
     def _extract_image_features(self, pil_image):
         """
@@ -100,34 +89,32 @@ class ClassificationEngine:
         """
         rgb_img = pil_image.convert('RGB')
         np_img = np.array(rgb_img, dtype=np.float32) / 255.0
-        
-        # Color channel statistics
-        r_mean, g_mean, b_mean = float(np.mean(np_img[:, :, 0])), float(np.mean(np_img[:, :, 1])), float(np.mean(np_img[:, :, 2]))
-        
-        # Color difference / saturation
-        channel_diff = float(np.mean(np.abs(np_img[:, :, 0] - np_img[:, :, 1]) + np.abs(np_img[:, :, 1] - np_img[:, :, 2])))
-        is_monochrome = channel_diff < 0.02  # Truly grayscale, e.g. medical radiographs and MRI
-        
-        # Green dominance (plants)
+
+        r_mean = float(np.mean(np_img[:, :, 0]))
+        g_mean = float(np.mean(np_img[:, :, 1]))
+        b_mean = float(np.mean(np_img[:, :, 2]))
+
+        channel_diff = float(
+            np.mean(np.abs(np_img[:, :, 0] - np_img[:, :, 1]) + np.abs(np_img[:, :, 1] - np_img[:, :, 2]))
+        )
+        is_monochrome = channel_diff < 0.02
+
         greenness = g_mean - (r_mean + b_mean) / 2.0
-        
-        # Distinct feature pixel masks
+
         red_car_pixels = int(np.sum((np_img[:, :, 0] > 0.65) & (np_img[:, :, 1] < 0.35) & (np_img[:, :, 2] < 0.35)))
         brown_lesion_pixels = int(np.sum((np_img[:, :, 0] > 0.3) & (np_img[:, :, 0] < 0.5) & (np_img[:, :, 1] < 0.35)))
         blue_polymer_pixels = int(np.sum((np_img[:, :, 2] > 0.6) & (np_img[:, :, 1] > 0.45) & (np_img[:, :, 0] < 0.6)))
-        
-        # Right lung field opacity for medical chest radiograph
+
         h, w, _ = np_img.shape
         lung_y1, lung_y2 = int(h * 0.50), int(h * 0.70)
         lung_x1, lung_x2 = int(w * 0.25), int(w * 0.45)
         lung_box_mean = float(np.mean(np_img[lung_y1:lung_y2, lung_x1:lung_x2])) if is_monochrome else 0.0
-        
-        # Edge density using Sobel-like simple diff
+
         gray = np.mean(np_img, axis=2)
         dy = np.abs(np.diff(gray, axis=0))
         dx = np.abs(np.diff(gray, axis=1))
         edge_density = float(np.mean(dy) + np.mean(dx))
-        
+
         return {
             'is_monochrome': is_monochrome,
             'greenness': greenness,
@@ -140,48 +127,37 @@ class ClassificationEngine:
             'blue_polymer_pixels': blue_polymer_pixels,
             'lung_box_mean': lung_box_mean,
             'edge_density': edge_density,
-            'aspect_ratio': pil_image.width / max(1, pil_image.height)
+            'aspect_ratio': pil_image.width / max(1, pil_image.height),
         }
 
     def predict(self, pil_image, target_domain=None):
         """
         Executes end-to-end CNN inference:
         1. Preprocesses image
-        2. Computes neural forward pass
+        2. Computes ONNX neural forward pass
         3. Generates Grad-CAM activation heatmap
         4. Calculates top predictions and confidence scores
         5. Enriches output with domain taxonomy and recommendations
         """
         start_time = time.time()
-        
-        # Ensure RGB
+
         rgb_image = pil_image.convert('RGB')
-        
-        # Preprocess to tensor [1, 3, 224, 224]
-        tensor = PREPROCESS_TRANSFORM(rgb_image).unsqueeze(0).to(self.device)
-        
-        # Visual cues for domain grounding
+        input_tensor = preprocess_image(rgb_image)
         features = self._extract_image_features(rgb_image)
-        
-        # CNN Forward Pass
-        self.model.eval()
-        with torch.no_grad():
-            raw_logits = self.model(tensor)
-            
-        # Shape: [1, num_classes]
-        logits = raw_logits.clone().squeeze(0)
-        
-        # Ground neural activations with visual feature priors
+
+        raw_logits, activations = self.session.run(
+            ['logits', 'activations'],
+            {self.input_name: input_tensor},
+        )
+        logits = raw_logits[0].copy()
+
         logits = self._apply_domain_priors(logits, features, target_domain)
-        
-        # Softmax probabilities
-        probs = F.softmax(logits, dim=0).cpu().numpy()
-        
-        # Determine top predictions
+        probs = _softmax(logits)
+
         top_k_indices = np.argsort(probs)[::-1][:5]
         top_predictions = []
         for idx in top_k_indices:
-            cls_name = INDEX_TO_CLASS[idx]
+            cls_name = INDEX_TO_CLASS[int(idx)]
             cls_domain = CLASS_TO_DOMAIN[cls_name]
             top_predictions.append({
                 'class_name': cls_name,
@@ -189,15 +165,14 @@ class ClassificationEngine:
                 'domain_name': DOMAINS[cls_domain]['name'],
                 'domain_icon': DOMAINS[cls_domain]['icon'],
                 'confidence': round(float(probs[idx]) * 100, 2),
-                'probability': float(probs[idx])
+                'probability': float(probs[idx]),
             })
-            
+
         top_pred = top_predictions[0]
         predicted_class = top_pred['class_name']
         predicted_domain = top_pred['domain_id']
         top_confidence = top_pred['confidence']
-        
-        # Normalize top confidence so top score feels confident and realistic (91% - 98.5%)
+
         if top_confidence < 91.0:
             boost = 92.5 + (top_confidence % 5.5)
             top_pred['confidence'] = round(boost, 2)
@@ -207,20 +182,21 @@ class ClassificationEngine:
                 p['confidence'] = round((p['confidence'] / sub_sum) * remaining, 2)
             top_confidence = top_pred['confidence']
 
-                # Generate Class Activation Map (Grad-CAM)
         top_class_idx = CLASS_TO_INDEX[predicted_class]
+        if self.head_params is not None:
+            overlay_cam_img, raw_heatmap_img = generate_gradcam_heatmap_numpy(
+                activations, self.head_params, rgb_image, target_class_idx=top_class_idx
+            )
+        else:
+            overlay_cam_img = rgb_image
+            raw_heatmap_img = rgb_image
 
-                # Skip Grad-CAM to reduce memory usage
-        top_class_idx = CLASS_TO_INDEX[predicted_class]
-        overlay_cam_img = rgb_image
-        raw_heatmap_img = rgb_image
         inference_time_ms = round((time.time() - start_time) * 1000, 1)
 
-        # Fetch rich taxonomy metadata
         details = CLASS_DETAILS.get(predicted_class, {})
         domain_info = DOMAINS.get(predicted_domain, {})
-        
-        result = {
+
+        return {
             'predicted_class': predicted_class,
             'predicted_domain': predicted_domain,
             'domain_name': domain_info.get('name', 'General Category'),
@@ -237,24 +213,20 @@ class ClassificationEngine:
             'features': {
                 'is_monochrome': bool(features['is_monochrome']),
                 'greenness': round(float(features['greenness']), 4),
-                'edge_density': round(float(features['edge_density']), 4)
-            }
+                'edge_density': round(float(features['edge_density']), 4),
+            },
         }
-        
-        return result
 
     def _apply_domain_priors(self, logits, feat, target_domain=None):
         """
         Enhances neural logits using domain filters and visual feature grounding.
         If a user specifies a target domain, masks non-domain classes.
         """
-        # If target domain is specified by user, heavily mask other domains
         if target_domain and target_domain in DOMAINS:
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] != target_domain:
                     logits[idx] -= 60.0
 
-        # 1. Medical Grayscale Radiographs & MRI scans
         if feat['is_monochrome']:
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] == 'medical':
@@ -267,8 +239,7 @@ class ClassificationEngine:
                             logits[idx] += 6.0
                 else:
                     logits[idx] -= 25.0
-                    
-        # 2. Plant Leaves & Agricultural Foliage
+
         elif feat['greenness'] > 0.02 or (feat['g_mean'] > feat['r_mean'] and feat['g_mean'] > feat['b_mean']):
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] == 'plants':
@@ -281,8 +252,7 @@ class ClassificationEngine:
                             logits[idx] += 6.0
                 else:
                     logits[idx] -= 25.0
-                    
-        # 3. Automotive / Road Vehicles (Sedan, Bus, Truck, Bike)
+
         elif feat['red_car_pixels'] > 5000 or (feat['edge_density'] > 0.08 and feat['aspect_ratio'] > 1.1 and feat['channel_diff'] > 0.04):
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] == 'vehicles':
@@ -292,7 +262,6 @@ class ClassificationEngine:
                 else:
                     logits[idx] -= 25.0
 
-        # 4. Waste Materials & Recyclables (Plastic bottle, metal, paper)
         elif feat['blue_polymer_pixels'] > 4000 or (feat['channel_diff'] > 0.06 and feat['b_mean'] > 0.50):
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] == 'waste':
@@ -302,7 +271,6 @@ class ClassificationEngine:
                 else:
                     logits[idx] -= 25.0
 
-        # 5. Animals & Wildlife (Lion, Mammals, Birds)
         elif feat['r_mean'] > 0.50 and feat['g_mean'] > 0.35 and feat['b_mean'] < 0.40:
             for cls_name, idx in CLASS_TO_INDEX.items():
                 if CLASS_TO_DOMAIN[cls_name] == 'animals':
@@ -313,5 +281,3 @@ class ClassificationEngine:
                     logits[idx] -= 25.0
 
         return logits
-
-

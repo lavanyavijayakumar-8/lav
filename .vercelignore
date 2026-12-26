@@ -1,0 +1,28 @@
+# Backups and archives
+*.zip
+project_backup_before_onnx.zip
+
+# Original PyTorch weights (kept locally, ONNX model is deployed)
+classifier/models_ai/multicategory_cnn_weights.pth
+
+# Git & Python caches
+.git/
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Local SQLite & generated media uploads/heatmaps
+db.sqlite3
+media/uploads/
+media/heatmaps/
+staticfiles/
+
+# Stray / backup files in root
+old_views.txt
+recovered_views.py
+tatus
+on
+ionNoDot*
+itory*
+sification_pipeline*
+ult*

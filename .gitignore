@@ -179,3 +179,13 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Project backups
+project_backup_before_onnx.zip
+
+# Generated media uploads and Grad-CAM heatmaps
+media/uploads/
+media/heatmaps/
+
+# Unused scratch text file
+classifier/models_ai/Untitled-1.txt

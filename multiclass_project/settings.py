@@ -27,31 +27,38 @@ SECRET_KEY = os.environ.get(
     'django-insecure-s6-pvp75&h(0mj-o=i4+=d3-5e!!_^nh4m%4m)l^zg#ro-!lau'
 )
 
-# 2. DEBUG: Automatically False on Render (detected via RENDER=true or DEBUG env var); True for local dev
-DEBUG = os.environ.get('DEBUG', 'False' if os.environ.get('RENDER') else 'True').lower() in ('true', '1', 'yes')
+# 2. DEBUG: Automatically False on Render or Vercel; True for local dev
+IS_VERCEL = bool(os.environ.get('VERCEL'))
+DEBUG = os.environ.get('DEBUG', 'False' if (os.environ.get('RENDER') or IS_VERCEL) else 'True').lower() in ('true', '1', 'yes')
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+VERCEL_URL = os.environ.get('VERCEL_URL')
 
 # 3. ALLOWED_HOSTS: Explicit hosts to prevent Host header poisoning (no wildcard in production)
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]', '.onrender.com', 'testserver']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]', '.onrender.com', '.vercel.app', 'testserver']
 if DEBUG:
     ALLOWED_HOSTS = ['*']
 else:
     if RENDER_EXTERNAL_HOSTNAME:
         ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    if VERCEL_URL:
+        ALLOWED_HOSTS.append(VERCEL_URL)
 
     CUSTOM_HOSTS = os.environ.get('ALLOWED_HOSTS')
     if CUSTOM_HOSTS:
         ALLOWED_HOSTS.extend([h.strip() for h in CUSTOM_HOSTS.split(',') if h.strip()])
 
-# 4. CSRF_TRUSTED_ORIGINS: Required for POST requests on Render domain
+# 4. CSRF_TRUSTED_ORIGINS: Required for POST requests on Render/Vercel domains
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:8000',
     'http://127.0.0.1:8000',
     'https://*.onrender.com',
+    'https://*.vercel.app',
 ]
 if RENDER_EXTERNAL_HOSTNAME:
     CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+if VERCEL_URL:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{VERCEL_URL}')
 
 # 5. HTTPS Reverse Proxy Header: Informs Django when requests come via Render's SSL terminator
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -115,7 +122,7 @@ WSGI_APPLICATION = 'multiclass_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': Path('/tmp/db.sqlite3') if IS_VERCEL else (BASE_DIR / 'db.sqlite3'),
     }
 }
 
@@ -164,7 +171,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path('/tmp/media') if IS_VERCEL else (BASE_DIR / 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
